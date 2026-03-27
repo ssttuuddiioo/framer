@@ -1,0 +1,54 @@
+{
+  "name": "framer",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Framer",
+  "description": "Lossless border/whitespace tool for JPG, PNG, and MP4",
+  "main": "main/index.js",
+  "workspaces": [
+    "renderer"
+  ],
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development concurrently -k \"npm run dev -w framer-renderer\" \"wait-on http://127.0.0.1:5173 && cross-env NODE_ENV=development electron .\"",
+    "build:renderer": "npm run build -w framer-renderer",
+    "start": "npm run build:renderer && electron .",
+    "build": "npm run build:renderer && electron-builder"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "fluent-ffmpeg": "^2.1.3",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^28.3.3",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.framer.app",
+    "productName": "Framer",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main/**/*",
+      "preload/**/*",
+      "renderer/dist/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.photography",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    }
+  }
+}

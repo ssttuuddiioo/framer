@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply h-full w-full m-0 p-0 bg-void text-bright font-mono antialiased;
+  }
+}
+
+@layer components {
+  .label {
+    @apply text-[9px] uppercase tracking-[0.1em] text-dim font-medium;
+  }
+
+  .panel {
+    @apply bg-ink border-r border-border;
+  }
+
+  .divider {
+    @apply h-px bg-border shrink-0;
+  }
+
+  .input-field {
+    @apply bg-void border border-border text-bright text-[11px] px-2 py-1.5 outline-none transition-colors;
+    @apply focus:border-dim hover:border-dim;
+  }
+}
